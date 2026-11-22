@@ -1,0 +1,158 @@
+# Nijatva seed list — the index starts here and nowhere else.
+# Every entry needs a reason. Reviewed by pull request.
+# priority: 1 = crawl daily, 2 = weekly, 3 = monthly
+
+government:
+  priority: 1
+  hosts:
+    - india.gov.in
+    - pgportal.gov.in
+    - mygov.in
+    - incometax.gov.in
+    - gst.gov.in
+    - rbi.org.in
+    - sebi.gov.in
+    - uidai.gov.in
+    - passportindia.gov.in
+    - mca.gov.in
+    - epfindia.gov.in
+    - nrega.nic.in
+    - pmkisan.gov.in
+    - ayushmanbharat.gov.in
+    - cowin.gov.in
+    - nvsp.in
+    - isro.gov.in
+    - drdo.gov.in
+    - barc.gov.in
+    - indianrailways.gov.in
+    - irctc.co.in
+    - nha.gov.in
+    - mohfw.gov.in
+    - mea.gov.in
+    - mod.gov.in
+    - mha.gov.in
+    - education.gov.in
+    - ugc.gov.in
+    - cbse.gov.in
+    - ncert.nic.in
+    - nta.ac.in
+    - aicte-india.org
+    - data.gov.in
+    - censusindia.gov.in
+    - mospi.gov.in
+    - rbi.org.in
+    - npci.org.in
+    - bis.gov.in
+    - qcin.org
+
+education:
+  priority: 2
+  hosts:
+    - nptel.ac.in
+    - swayam.gov.in
+    - iitb.ac.in
+    - iitd.ac.in
+    - iitm.ac.in
+    - iitk.ac.in
+    - iitkgp.ac.in
+    - iisc.ac.in
+    - iitg.ac.in
+    - iitr.ac.in
+    - iith.ac.in
+    - iitbhu.ac.in
+    - iitj.ac.in
+    - iitp.ac.in
+    - iitgn.ac.in
+    - iitbbs.ac.in
+    - iitism.ac.in
+    - iittp.ac.in
+    - iiit.ac.in
+    - iiitd.ac.in
+    - iiitb.ac.in
+    - iiith.ac.in
+    - niser.ac.in
+    - iiserpune.ac.in
+    - iiserkol.ac.in
+    - iisermohali.ac.in
+    - tifr.res.in
+    - imsc.res.in
+    - ias.ac.in
+    - nls.ac.in
+    - nujs.edu.in
+    - iima.ac.in
+    - iimb.ac.in
+    - iimc.ac.in
+    - iimk.ac.in
+    - iiml.ac.in
+    - iimidr.ac.in
+    - isb.edu
+
+news:
+  priority: 1
+  hosts:
+    - thehindu.com
+    - indianexpress.com
+    - hindustantimes.com
+    - telegraphindia.com
+    - deccanherald.com
+    - thehindubusinessline.com
+    - business-standard.com
+    - livemint.com
+    - economictimes.indiatimes.com
+    - moneycontrol.com
+    - ndtv.com
+    - thewire.in
+    - scroll.in
+    - caravanmagazine.in
+    - downtoearth.org.in
+    - frontline.thehindu.com
+    - thebetterindia.com
+    - factly.in
+    - altnews.in
+
+technology:
+  priority: 2
+  hosts:
+    - hasgeek.com
+    - fossunited.org
+    - inc42.com
+    - yourstory.com
+    - entrackr.com
+    - medianama.com
+    - analyticsindiamag.com
+    - thejeshgn.com
+    - sumeet.moghe.in
+    - arun.is
+    - blog.fossasia.org
+    - psfl.in
+
+reference:
+  priority: 3
+  hosts:
+    - en.wikipedia.org
+    - hi.wikipedia.org
+    - wikisource.org
+    - archive.org
+
+open_source_india:
+  priority: 2
+  hosts:
+    - github.com/zerodha
+    - github.com/frappe
+    - github.com/hasura
+    - github.com/appsmithorg
+    - github.com/fossasia
+    - github.com/kanaka
+    - github.com/servo
+
+# Hosts that must never be crawled, whatever a link says.
+blocked:
+  - facebook.com
+  - instagram.com
+  - twitter.com
+  - x.com
+  - linkedin.com
+  - pinterest.com
+  - tiktok.com
+  - quora.com
+  - reddit.com

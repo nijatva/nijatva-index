@@ -1,0 +1,51 @@
+name: Build index pack
+
+on:
+  schedule:
+    - cron: "30 20 * * *"   # 02:00 IST daily
+  workflow_dispatch:
+    inputs:
+      max_hosts:
+        description: "Limit number of hosts (leave empty for all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Test
+        run: python -m pytest -q
+
+      - name: Crawl and pack
+        env:
+          MAX_HOSTS: ${{ github.event.inputs.max_hosts }}
+        run: |
+          set -e
+          ARGS="--pages-per-host 20 --delay 1.0"
+          if [ -n "${MAX_HOSTS:-}" ]; then ARGS="$ARGS --max-hosts $MAX_HOSTS"; fi
+          python run.py $ARGS --out build
+
+      - name: Publish pack as a release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="index-$(date -u +%Y%m%d)"
+          gh release create "$TAG" build/*.sqlite.gz build/manifest.json \
+            --title "Nijatva Index $TAG" \
+            --notes "India-first index pack. Install the Nijatva Search app, open Index packs, and paste the manifest URL of this release." \
+            || gh release upload "$TAG" build/*.sqlite.gz build/manifest.json --clobber
