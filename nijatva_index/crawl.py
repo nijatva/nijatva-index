@@ -22,7 +22,12 @@ def _same_host_links(page_links: list[str], base_url: str, host: str, limit: int
             continue
         if parts.netloc.lower() != host:
             continue
-        clean = urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+        # A link on a page can carry a raw space, and urlunsplit puts it straight back into
+        # the URL. http.client then refuses to send it: "URL can't contain control characters".
+        # One such link is enough to kill a whole crawl, which is what happened on
+        # ".../Advertisement for the post of Director, IIT Delhi.pdf".
+        safe_path = urllib.parse.quote(parts.path, safe="/%:@&=+$,;~()*'")
+        clean = urllib.parse.urlunsplit((parts.scheme, parts.netloc, safe_path, "", ""))
         if clean in seen:
             continue
         seen.add(clean)
