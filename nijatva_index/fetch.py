@@ -41,6 +41,19 @@ class Fetcher:
 
     def get(self, url: str) -> tuple[str, str] | None:
         """Returns (content_type, text) or None."""
+        # A link on a page can carry a raw space. urljoin and urlunsplit both put it straight
+        # back, and http.client then refuses to send the request:
+        #   InvalidURL: URL can't contain control characters
+        # One such link killed the whole crawl. Encoding here rather than at the link site,
+        # because this is the one place every request passes through.
+        _parts = urllib.parse.urlsplit(url)
+        if " " in url:
+            url = urllib.parse.urlunsplit((
+                _parts.scheme, _parts.netloc,
+                urllib.parse.quote(_parts.path, safe="/%:@&=+$,;~()*'"),
+                urllib.parse.quote(_parts.query, safe="/%:@&=+$,;~()*'?="),
+                "",
+            ))
         host = urllib.parse.urlsplit(url).netloc.lower()
         wait = self.delay - (time.time() - self._last_hit.get(host, 0.0))
         if wait > 0:
